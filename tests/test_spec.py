@@ -654,7 +654,7 @@ def test_live_run_argv_array_windows_backslash_path(tmp_path, monkeypatch):
         return FakeProc()
 
     monkeypatch.setattr("plating.spec.subprocess.run", fake_run)
-    win_path = r"C:\Users\demo\file.txt"
+    win_path = r"C:\fixtures\file.txt"
     data = {"steps": [{"command": [win_path], "run": True}]}
     resolve_steps(data, tmp_path)
     assert captured["cmd"] == [win_path]
@@ -711,13 +711,13 @@ def test_live_run_argv_array_allows_empty_string_argument(tmp_path, monkeypatch)
 
 
 def test_live_run_rejects_windows_backslash_command_string(tmp_path):
-    data = {"steps": [{"command": r"type C:\Users\demo\file.txt", "run": True}]}
+    data = {"steps": [{"command": r"type C:\fixtures\file.txt", "run": True}]}
     with pytest.raises(SpecError, match="backslashes|argv array"):
         resolve_steps(data, tmp_path)
 
 
 def test_live_run_rejects_quoted_windows_drive_command_string(tmp_path):
-    data = {"steps": [{"command": r'"C:\Users\demo\file.txt"', "run": True}]}
+    data = {"steps": [{"command": r'"C:\fixtures\file.txt"', "run": True}]}
     with pytest.raises(SpecError, match="backslashes|argv array"):
         resolve_steps(data, tmp_path)
 
